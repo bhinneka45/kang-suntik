@@ -3,7 +3,6 @@ package com.bhinneka.kangsuntik.core
 import com.bhinneka.kangsuntik.data.TunnelProfile
 import net.schmizz.sshj.DefaultConfig
 import net.schmizz.sshj.SSHClient
-import net.schmizz.sshj.common.Factory
 import net.schmizz.sshj.connection.channel.direct.DirectConnection
 import net.schmizz.sshj.transport.compression.NoneCompression
 import net.schmizz.sshj.transport.verification.PromiscuousVerifier
@@ -54,13 +53,10 @@ class SshTunnelManager(private val profile: TunnelProfile) : Closeable {
 
         if (!profile.sshCompression) {
             // DefaultConfig advertises zlib(@openssh.com) ahead of "none";
-            // restrict the list to "none" so compression is never negotiated.
-            config.compressionFactories = listOf(
-                object : Factory.Named<net.schmizz.sshj.transport.compression.Compression> {
-                    override fun create() = NoneCompression()
-                    override fun getName() = "none"
-                },
-            )
+            // restrict the list to just "none" so compression is never
+            // negotiated, using sshj's own factory for it (NoneCompression
+            // itself isn't directly instantiable).
+            config.compressionFactories = listOf(NoneCompression.Factory())
         }
 
         ssh.connect(profile.sshHost, profile.sshPort)
