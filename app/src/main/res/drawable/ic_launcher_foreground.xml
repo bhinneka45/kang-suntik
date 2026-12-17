@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simple shield-with-arrow mark: original artwork for Kang Suntik. -->
+    <path
+        android:fillColor="#2DD4BF"
+        android:pathData="M54,22 L80,32 L80,56 C80,74 69,86 54,92 C39,86 28,74 28,56 L28,32 Z" />
+    <path
+        android:fillColor="#101418"
+        android:pathData="M44,56 L52,48 L52,53 L66,53 L66,46 L78,58 L66,70 L66,63 L52,63 L52,68 Z" />
+</vector>

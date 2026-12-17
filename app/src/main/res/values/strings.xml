@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Kang Suntik</string>
+    <string name="notif_channel_tunnel">Status Tunnel</string>
+    <string name="notif_connected">Kang Suntik aktif</string>
+    <string name="notif_connecting">Menyambungkan…</string>
+    <string name="notif_stop">Putuskan</string>
+</resources>
