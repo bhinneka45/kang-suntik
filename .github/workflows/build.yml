@@ -29,8 +29,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # ubuntu-latest runners ship with an Android SDK already installed
+      # (ANDROID_HOME); we only need to accept the licenses so AGP can
+      # auto-download whatever compileSdk/build-tools version is missing.
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
